@@ -1,6 +1,8 @@
 #include "malcolm.h"
 
 #include <stddef.h> // NULL
+#include <string.h> // memcpy()
+#include <unistd.h> // sleep()
 
 void *arp_sender(void *arg)
 {
