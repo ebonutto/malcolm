@@ -1,46 +1,46 @@
 #include "malcolm.h"
 
+#include <arpa/inet.h> // htons()
+#include <linux/if_ether.h> // ETH_ALEN, ETH_P_ARP, ETH_P_IP
+#include <net/if_arp.h> // ARPHRD_ETHER, ARPOP_REPLY
+
 #include <string.h> // memcpy()
 
-static t_ethernet build_ethernet(t_malcolm *ctx, t_target *me, t_target *dest)
+static t_ethernet build_ethernet(t_target *me, t_target *dest)
 {
 	t_ethernet eth;
 
-	(void)ctx;
-
-	memcpy(eth.src_mac, me->mac, 6);
-	memcpy(eth.dest_mac, dest->mac, 6);
-	eth.ether_type = htons(0x0806);
+	memcpy(eth.src_mac, me->mac, ETH_ALEN);
+	memcpy(eth.dest_mac, dest->mac, ETH_ALEN);
+	eth.ether_type = htons(ETH_P_ARP);
 
 	return (eth);
 }
 
-static t_arp build_arp(t_malcolm *ctx, t_target *me, t_target *dest)
+static t_arp build_arp(t_target *me, t_target *dest)
 {
 	t_arp arp;
 
-	(void)ctx;
+	arp.hardware_type = htons(ARPHRD_ETHER);
+	arp.protocol_type = htons(ETH_P_IP);
+	arp.hardware_len = ETH_ALEN;
+	arp.protocol_len = IP_ALEN;
+	arp.opcode = htons(ARPOP_REPLY);
 
-	arp.hardware_type = htons(1);
-	arp.protocol_type = htons(0x0800);
-	arp.hardware_len = 6;
-	arp.protocol_len = 4;
-	arp.opcode = htons(2);
-
-	memcpy(arp.sender_mac, me->mac, 6);
-	memcpy(arp.sender_ip, &me->ip, 4);
-	memcpy(arp.target_mac, dest->mac, 6);
-	memcpy(arp.target_ip, &dest->ip, 4);
+	memcpy(arp.sender_mac, me->mac, ETH_ALEN);
+	memcpy(arp.sender_ip, &me->ip, IP_ALEN);
+	memcpy(arp.target_mac, dest->mac, ETH_ALEN);
+	memcpy(arp.target_ip, &dest->ip, IP_ALEN);
 
 	return (arp);
 }
 
-t_packet build_packet(t_malcolm *ctx, t_target *me, t_target *dest)
+t_packet build_packet(t_target *me, t_target *dest)
 {
 	t_packet packet;
 
-	packet.eth = build_ethernet(ctx, me, dest);
-	packet.arp = build_arp(ctx, me, dest);
+	packet.eth = build_ethernet(me, dest);
+	packet.arp = build_arp(me, dest);
 
 	return (packet);
 }
