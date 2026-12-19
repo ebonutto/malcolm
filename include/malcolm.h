@@ -4,12 +4,14 @@
 /* Includes */
 #include <netinet/in.h> // struct in_addr
 
+#include <stdint.h> // uintN_t
+
 /* Defines */
 #define FLAG_HELP (1 << 0)
 #define FLAG_VERBOSE (1 << 1)
 
 /* Structures */
-typedef struct s_arp {
+typedef struct __attribute__((packed)) s_arp {
 	uint16_t hardware_type;
 	uint16_t protocol_type;
 	uint8_t hardware_len;
@@ -21,13 +23,13 @@ typedef struct s_arp {
 	uint8_t target_ip[4];
 } t_arp;
 
-typedef struct s_ethernet {
+typedef struct __attribute__((packed)) s_ethernet {
 	uint8_t dest_mac[6];
 	uint8_t src_mac[6];
 	uint16_t ether_type;
 } t_ethernet;
 
-typedef struct s_packet {
+typedef struct __attribute__((packed)) s_packet {
 	t_ethernet eth;
 	t_arp arp;
 } t_packet;
@@ -48,14 +50,19 @@ typedef struct s_malcolm {
 	t_args args;
 	int sockfd;
 	unsigned int ifindex;
+	uint8_t ifmac[6];
+	pthread_t sender_tid;
+	pthread_t listener_tid;
 } t_malcolm;
 
 /* Prototypes */
 /* parsing */
 int parse_args(t_args *args, int argc, char **argv);
 
-/* malcolm */
+/* core */
 int malcolm(t_malcolm *ctx);
+void *arp_sender(void *arg);
+void *packet_listener(void *arg);
 
 /* network */
 int setup_socket(t_malcolm *ctx);
@@ -63,6 +70,6 @@ int find_usable_ifname(char *out);
 
 /* packet */
 t_packet build_packet(t_malcolm *ctx, t_target *me, t_target *dest);
-int send_packet(t_malcolm *ctx, t_target *dest, t_packet *packet);
+int send_packet(t_malcolm *ctx, t_packet *packet);
 
 #endif

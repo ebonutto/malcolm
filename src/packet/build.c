@@ -10,6 +10,7 @@ static t_ethernet build_ethernet(t_malcolm *ctx, t_target *me, t_target *dest)
 
 	memcpy(eth.src_mac, me->mac, 6);
 	memcpy(eth.dest_mac, dest->mac, 6);
+	eth.ether_type = htons(0x0806);
 
 	return (eth);
 }
