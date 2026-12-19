@@ -95,8 +95,5 @@ int parse_args(t_args *args, int argc, char **argv)
 	if (parse_mac(args->dest.mac, argv[4]))
 		return (1);
 
-	if (parse_flags(&args->flags, argc, argv))
-		return (1);
-
-	return (0);
+	return (parse_flags(&args->flags, argc, argv));
 }
