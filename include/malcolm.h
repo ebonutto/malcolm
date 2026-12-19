@@ -2,13 +2,19 @@
 #define MALCOLM_H
 
 /* Includes */
+#include <linux/if_ether.h> // ETH_ALEN
 #include <netinet/in.h> // struct in_addr
 
 #include <stdint.h> // uintN_t
 
 /* Defines */
-#define FLAG_HELP (1 << 0)
-#define FLAG_VERBOSE (1 << 1)
+#define IP_ALEN 4
+
+/* Enums */
+typedef enum e_flag {
+	FLAG_HELP = 1 << 0,
+	FLAG_VERBOSE = 1 << 1
+} t_flag;
 
 /* Structures */
 typedef struct __attribute__((packed)) s_arp {
@@ -17,15 +23,15 @@ typedef struct __attribute__((packed)) s_arp {
 	uint8_t hardware_len;
 	uint8_t protocol_len;
 	uint16_t opcode;
-	uint8_t sender_mac[6];
-	uint8_t sender_ip[4];
-	uint8_t target_mac[6];
-	uint8_t target_ip[4];
+	uint8_t sender_mac[ETH_ALEN];
+	uint8_t sender_ip[IP_ALEN];
+	uint8_t target_mac[ETH_ALEN];
+	uint8_t target_ip[IP_ALEN];
 } t_arp;
 
 typedef struct __attribute__((packed)) s_ethernet {
-	uint8_t dest_mac[6];
-	uint8_t src_mac[6];
+	uint8_t dest_mac[ETH_ALEN];
+	uint8_t src_mac[ETH_ALEN];
 	uint16_t ether_type;
 } t_ethernet;
 
@@ -50,7 +56,7 @@ typedef struct s_malcolm {
 	t_args args;
 	int sockfd;
 	unsigned int ifindex;
-	uint8_t ifmac[6];
+	uint8_t ifmac[ETH_ALEN];
 	pthread_t sender_tid;
 	pthread_t listener_tid;
 } t_malcolm;
@@ -66,10 +72,10 @@ void *packet_listener(void *arg);
 
 /* network */
 int setup_socket(t_malcolm *ctx);
-int find_usable_ifname(char *out);
+int setup_interface(t_malcolm *ctx);
 
 /* packet */
-t_packet build_packet(t_malcolm *ctx, t_target *me, t_target *dest);
+t_packet build_packet(t_target *me, t_target *dest);
 int send_packet(t_malcolm *ctx, t_packet *packet);
 
 #endif
