@@ -15,11 +15,11 @@ void *arp_sender(void *arg)
 
 	while (1) {
 		me.ip = ctx->args.dest.ip;
-		packet = build_packet(ctx, &me, &ctx->args.src);
+		packet = build_packet(&me, &ctx->args.src);
 		send_packet(ctx, &packet);
 
 		me.ip = ctx->args.src.ip;
-		packet = build_packet(ctx, &me, &ctx->args.dest);
+		packet = build_packet(&me, &ctx->args.dest);
 		send_packet(ctx, &packet);
 
 		sleep(2);
