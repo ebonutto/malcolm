@@ -70,7 +70,9 @@ static int parse_flags(long *flags, int argc, char **argv)
 void print_help(void)
 {
 	fprintf(stderr, "Usage:\n");
-	fprintf(stderr, "  malcolm <src_ip> <src_mac> <dest_ip> <dest_mac> [-h] [-v]\n");
+	fprintf(stderr,
+	        "  malcolm <src_ip> <src_mac> <dest_ip> <dest_mac> [-h] [-v]\n"
+	);
 	fprintf(stderr, "\n");
 	fprintf(stderr, "Options:\n");
 	fprintf(stderr, "  -h, --help     show this help message\n");
