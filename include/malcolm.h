@@ -46,10 +46,9 @@ typedef struct s_target {
 } t_target;
 
 typedef struct s_args {
-	char *progname;
 	t_target src;
 	t_target dest;
-	int flags;
+	long flags;
 } t_args;
 
 typedef struct s_malcolm {
@@ -64,6 +63,7 @@ typedef struct s_malcolm {
 /* Prototypes */
 /* parsing */
 int parse_args(t_args *args, int argc, char **argv);
+void print_help(void);
 
 /* core */
 int malcolm(t_malcolm *ctx);
