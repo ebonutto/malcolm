@@ -1,5 +1,7 @@
 #include "malcolm.h"
 
+#include <linux/if_ether.h> // ETH_ALEN
+
 #include <stddef.h> // NULL
 #include <string.h> // memcpy()
 #include <unistd.h> // sleep()
@@ -11,7 +13,7 @@ void *arp_sender(void *arg)
 	t_target me;
 
 	ctx = (t_malcolm *)arg;
-	memcpy(me.mac, ctx->ifmac, 6);
+	memcpy(me.mac, ctx->ifmac, ETH_ALEN);
 
 	while (1) {
 		me.ip = ctx->args.dest.ip;
