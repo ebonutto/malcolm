@@ -32,7 +32,8 @@ static int find_ifname(char *ifname)
 	}
 
 	freeifaddrs(list);
-	return (0);
+	fprintf(stderr, "malcolm: no usable network interface found\n");
+	return (1);
 }
 
 static int find_ifmac(uint8_t *ifmac, const char *ifname)
@@ -49,7 +50,7 @@ static int find_ifmac(uint8_t *ifmac, const char *ifname)
 	for (cur = list; cur; cur = cur->ifa_next) {
 		if (cur->ifa_addr
 		    && cur->ifa_addr->sa_family == AF_PACKET
-		    && strcmp(cur->ifa_name, ifname)) {
+		    && strcmp(cur->ifa_name, ifname) == 0) {
 			addr = (struct sockaddr_ll *)cur->ifa_addr;
 			memcpy(ifmac, addr->sll_addr, ETH_ALEN);
 			freeifaddrs(list);
@@ -58,7 +59,9 @@ static int find_ifmac(uint8_t *ifmac, const char *ifname)
 	}
 
 	freeifaddrs(list);
-	return (0);
+	fprintf(stderr, "malcolm: no MAC address found for interface '%s'\n",
+	        ifname);
+	return (1);
 }
 
 int setup_interface(t_malcolm *ctx)
@@ -69,8 +72,10 @@ int setup_interface(t_malcolm *ctx)
 		return (1);
 
 	ctx->ifindex = if_nametoindex(ifname);
-	if (ctx->ifindex == 0)
+	if (ctx->ifindex == 0) {
+		perror("if_nametoindex()");
 		return (1);
+	}
 
 	if (find_ifmac(ctx->ifmac, ifname))
 		return (1);
