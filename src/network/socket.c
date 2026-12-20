@@ -15,6 +15,7 @@ int setup_socket(t_malcolm *ctx)
 		perror("socket()");
 		return (1);
 	}
+
 	ctx->sockfd = fd;
 	return (0);
 }
