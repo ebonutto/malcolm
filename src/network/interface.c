@@ -1,11 +1,15 @@
 #include "malcolm.h"
 
-#include <ifaddrs.h> // freeifaddrs(), getifaddrs()
-#include <net/if.h> // 
-#include <string.h> // strncpy()
-#include <stdio.h> // perror()
+#include <ifaddrs.h> // struct ifaddrs, freeifaddrs(), getifaddrs()
+#include <linux/if_ether.h> // ETH_ALEN
+#include <linux/if_packet.h> // struct sockaddr_ll
+#include <net/if.h> // IFF_UP, IFF_LOOPBACK, IF_NAMESIZE, if_nametoindex()
+#include <sys/socket.h> // AF_INET, AF_PACKET
 
-static int find_usable_ifname(char *out)
+#include <string.h> // memcpy(), strcmp(), strncpy()
+#include <stdio.h> // stderr, fprintf(), perror()
+
+static int find_ifname(char *ifname)
 {
 	struct ifaddrs *list;
 	struct ifaddrs *cur;
@@ -15,18 +19,42 @@ static int find_usable_ifname(char *out)
 		return (1);
 	}
 
-	cur = list;
-	while (cur) {
+	for (cur = list; cur; cur = cur->ifa_next) {
 		if (cur->ifa_addr
 		    && cur->ifa_addr->sa_family == AF_INET
 		    && (cur->ifa_flags & IFF_UP)
 		    && !(cur->ifa_flags & IFF_LOOPBACK)) {
-			strncpy(out, cur->ifa_name, IF_NAMESIZE);
-			out[IF_NAMESIZE - 1] = '\0';
+			strncpy(ifname, cur->ifa_name, IF_NAMESIZE);
+			ifname[IF_NAMESIZE - 1] = '\0';
 			freeifaddrs(list);
 			return (0);
 		}
-		cur = cur->ifa_next;
+	}
+
+	freeifaddrs(list);
+	return (0);
+}
+
+static int find_ifmac(uint8_t *ifmac, const char *ifname)
+{
+	struct ifaddrs *list;
+	struct ifaddrs *cur;
+	struct sockaddr_ll *addr;
+
+	if (getifaddrs(&list) < 0) {
+		perror("getifaddrs()");
+		return (1);
+	}
+
+	for (cur = list; cur; cur = cur->ifa_next) {
+		if (cur->ifa_addr
+		    && cur->ifa_addr->sa_family == AF_PACKET
+		    && strcmp(cur->ifa_name, ifname)) {
+			addr = (struct sockaddr_ll *)cur->ifa_addr;
+			memcpy(ifmac, addr->sll_addr, ETH_ALEN);
+			freeifaddrs(list);
+			return (0);
+		}
 	}
 
 	freeifaddrs(list);
@@ -37,11 +65,14 @@ int setup_interface(t_malcolm *ctx)
 {
 	char ifname[IF_NAMESIZE];
 
-	if (find_usable_ifname(ifname))
+	if (find_ifname(ifname))
 		return (1);
 
 	ctx->ifindex = if_nametoindex(ifname);
 	if (ctx->ifindex == 0)
+		return (1);
+
+	if (find_ifmac(ctx->ifmac, ifname))
 		return (1);
 
 	return (0);
