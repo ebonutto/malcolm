@@ -5,6 +5,7 @@
 #include <linux/if_ether.h> // ETH_ALEN
 #include <netinet/in.h> // struct in_addr
 
+#include <pthread.h> // pthread_t
 #include <stdint.h> // uintN_t
 
 /* Defines */
@@ -42,7 +43,7 @@ typedef struct __attribute__((packed)) s_packet {
 
 typedef struct s_target {
 	struct in_addr ip;
-	uint8_t mac[6];
+	uint8_t mac[ETH_ALEN];
 } t_target;
 
 typedef struct s_args {
