@@ -3,6 +3,7 @@
 #include <errno.h> // errno
 #include <pthread.h> // pthread_create(), pthread_join()
 #include <signal.h> // SIGINT, SIGTERM, struct sigaction, sigaction(), sigemptyset()
+#include <stddef.h> // NULL
 #include <stdio.h> // stderr, fprintf()
 #include <string.h> // strerror()
 
