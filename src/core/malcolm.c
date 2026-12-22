@@ -49,12 +49,14 @@ int malcolm(t_malcolm *ctx)
 
 	ret = pthread_create(&ctx->sender_tid, NULL, arp_sender, ctx);
 	if (ret) {
-		fprintf(stderr, "pthread_create(arp_sender): %s\n", strerror(ret));
+		fprintf(stderr, "pthread_create(arp_sender): %s\n",
+		        strerror(ret));
 		goto cleanup_socket;
 	}
 	ret = pthread_create(&ctx->listener_tid, NULL, arp_listener, ctx);
 	if (ret) {
-		fprintf(stderr, "pthread_create(arp_listener): %s\n", strerror(ret));
+		fprintf(stderr, "pthread_create(arp_listener): %s\n",
+		        strerror(ret));
 		g_running = 0;
 		goto join_sender;
 	}
