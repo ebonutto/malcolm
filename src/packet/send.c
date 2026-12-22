@@ -5,13 +5,12 @@
 #include <sys/socket.h> // AF_PACKET, struct sockaddr, sendto()
 
 #include <stdio.h> // perror()
-#include <string.h> // memcpy(), memset()
+#include <string.h> // memcpy()
 
 int send_packet(t_malcolm *ctx, t_packet *packet)
 {
-	struct sockaddr_ll addr;
+	struct sockaddr_ll addr = {0};
 
-	memset(&addr, 0, sizeof(addr));
 	addr.sll_family = AF_PACKET;
 	addr.sll_ifindex = ctx->ifindex;
 	addr.sll_halen = ETH_ALEN;
