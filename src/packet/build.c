@@ -6,18 +6,18 @@
 
 #include <string.h> // memcpy()
 
-static t_ethernet build_ethernet(t_target *me, t_target *dest)
+static t_ethernet build_ethernet(t_target *dest, t_target *me)
 {
 	t_ethernet eth;
 
-	memcpy(eth.src_mac, me->mac, ETH_ALEN);
 	memcpy(eth.dest_mac, dest->mac, ETH_ALEN);
+	memcpy(eth.src_mac, me->mac, ETH_ALEN);
 	eth.ether_type = htons(ETH_P_ARP);
 
 	return (eth);
 }
 
-static t_arp build_arp(t_target *me, t_target *dest)
+static t_arp build_arp(t_target *dest, t_target *me)
 {
 	t_arp arp;
 
@@ -35,12 +35,12 @@ static t_arp build_arp(t_target *me, t_target *dest)
 	return (arp);
 }
 
-t_packet build_packet(t_target *me, t_target *dest)
+t_packet build_packet(t_target *dest, t_target *me)
 {
 	t_packet packet;
 
-	packet.eth = build_ethernet(me, dest);
-	packet.arp = build_arp(me, dest);
+	packet.eth = build_ethernet(dest, me);
+	packet.arp = build_arp(dest, me);
 
 	return (packet);
 }
