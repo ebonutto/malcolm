@@ -22,5 +22,6 @@ int send_packet(t_malcolm *ctx, t_packet *packet)
 		perror("sendto()");
 		return (1);
 	}
+
 	return (0);
 }
