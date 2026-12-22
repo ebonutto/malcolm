@@ -5,6 +5,7 @@
 #include <sys/socket.h> // AF_PACKET, SOCK_RAW, socket()
 
 #include <stdio.h> // perror()
+#include <unistd.h> // close()
 
 int setup_socket(t_malcolm *ctx)
 {
@@ -18,4 +19,9 @@ int setup_socket(t_malcolm *ctx)
 
 	ctx->sockfd = fd;
 	return (0);
+}
+
+void cleanup_socket(t_malcolm *ctx)
+{
+	close(ctx->sockfd);
 }
