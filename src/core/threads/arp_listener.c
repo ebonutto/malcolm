@@ -12,17 +12,17 @@
 
 static bool is_relevant(t_malcolm *ctx, t_packet *packet)
 {
-	if (packet.arp.opcode != ARPOP_REQUEST)
+	if (packet->arp.opcode != ARPOP_REQUEST)
 		return (false);
-	if (memcmp(pkt->eth.src_mac, ctx->args.src.mac, ETH_ALEN) == 0)
+	if (memcmp(packet->eth.src_mac, ctx->args.src.mac, ETH_ALEN) == 0)
 		return (true);
 	if ((ctx->args.flags & FLAG_BIDIRECTIONAL)
-	    && memcmp(pkt->eth.src_mac, ctx->args.dest.mac, ETH_ALEN) == 0)
+	    && memcmp(packet->eth.src_mac, ctx->args.dest.mac, ETH_ALEN) == 0)
 		return (true);
 	return (false);
 }
 
-static void reply_to_request(t_malcolm *ctx, t_packet *pkt)
+static void reply_to_request(t_malcolm *ctx, t_packet *packet)
 {
 	t_host spoof_as_src = {0};
 	t_host spoof_as_dest = {0};
@@ -33,7 +33,7 @@ static void reply_to_request(t_malcolm *ctx, t_packet *pkt)
 	memcpy(spoof_as_dest.mac, ctx->ifmac, ETH_ALEN);
 	spoof_as_dest.ip = ctx->args.dest.ip;
 
-	if (memcmp(pkt->eth.src_mac, ctx->args.src.mac, ETH_ALEN) == 0)
+	if (memcmp(packet->eth.src_mac, ctx->args.src.mac, ETH_ALEN) == 0)
 		send_and_log(ctx, &spoof_as_dest, &ctx->args.src);
 	else
 		send_and_log(ctx, &spoof_as_src, &ctx->args.dest);
@@ -58,7 +58,7 @@ void *arp_listener(void *arg)
 
 		memcpy(&packet, buffer, sizeof(t_packet));
 
-		if (is_relevant(ctx, packet))
+		if (is_relevant(ctx, &packet))
 			reply_to_request(ctx, &packet);
 	}
 
