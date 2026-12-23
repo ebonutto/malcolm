@@ -3,22 +3,10 @@
 #include <linux/if_ether.h> // ETH_ALEN
 
 #include <stddef.h> // NULL
-#include <stdio.h> // printf()
 #include <string.h> // memcpy()
 #include <unistd.h> // sleep()
 
 #define ARP_SEND_INTERVAL 2
-
-static void send_and_log(t_malcolm *ctx, t_host *spoofer, t_host *target)
-{
-	t_packet packet;
-
-	packet = build_packet(spoofer, target);
-	if (send_packet(ctx, &packet))
-		printf("Failed to send ARP reply\n");
-	else
-		printf("ARP reply sent\n");
-}
 
 void *arp_sender(void *arg)
 {
