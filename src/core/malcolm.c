@@ -23,8 +23,12 @@ static int setup_signal(void)
 	sigemptyset(&sa.sa_mask);
 	sa.sa_flags = 0;
 
+	if (sigaction(SIGTERM, &sa, NULL) == -1) {
+		perror("sigaction(SIGTERM)");
+		return (1);
+	}
 	if (sigaction(SIGINT, &sa, NULL) == -1) {
-		perror("sigaction()");
+		perror("sigaction(SIGINT)");
 		return (1);
 	}
 
