@@ -4,7 +4,7 @@
 #include <linux/if_packet.h> // struct sockaddr_ll
 #include <sys/socket.h> // AF_PACKET, struct sockaddr, sendto()
 
-#include <stdio.h> // perror()
+#include <stdio.h> // perror(), printf()
 #include <string.h> // memcpy()
 
 int send_packet(t_malcolm *ctx, t_packet *packet)
@@ -23,4 +23,15 @@ int send_packet(t_malcolm *ctx, t_packet *packet)
 	}
 
 	return (0);
+}
+
+void send_and_log(t_malcolm *ctx, t_host *spoofer, t_host *target)
+{
+	t_packet packet;
+
+	packet = build_packet(spoofer, target);
+	if (send_packet(ctx, &packet))
+		printf("Failed to send ARP reply\n");
+	else
+		printf("ARP reply sent\n");
 }
