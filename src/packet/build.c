@@ -6,7 +6,7 @@
 
 #include <string.h> // memcpy()
 
-static t_ethernet build_ethernet(t_target *spoofer, t_target *target)
+static t_ethernet build_ethernet(t_host *spoofer, t_host *target)
 {
 	t_ethernet eth;
 
@@ -17,7 +17,7 @@ static t_ethernet build_ethernet(t_target *spoofer, t_target *target)
 	return (eth);
 }
 
-static t_arp build_arp(t_target *spoofer, t_target *target)
+static t_arp build_arp(t_host *spoofer, t_host *target)
 {
 	t_arp arp;
 
@@ -35,7 +35,7 @@ static t_arp build_arp(t_target *spoofer, t_target *target)
 	return (arp);
 }
 
-t_packet build_packet(t_target *spoofer, t_target *target)
+t_packet build_packet(t_host *spoofer, t_host *target)
 {
 	t_packet packet;
 

@@ -9,7 +9,7 @@
 
 #define ARP_SEND_INTERVAL 2
 
-static void send_and_log(t_malcolm *ctx, t_target *spoofer, t_target *target)
+static void send_and_log(t_malcolm *ctx, t_host *spoofer, t_host *target)
 {
 	t_packet packet;
 
@@ -23,8 +23,8 @@ static void send_and_log(t_malcolm *ctx, t_target *spoofer, t_target *target)
 void *arp_sender(void *arg)
 {
 	t_malcolm *ctx;
-	t_target spoof_as_src = {0};
-	t_target spoof_as_dest = {0};
+	t_host spoof_as_src = {0};
+	t_host spoof_as_dest = {0};
 
 	ctx = (t_malcolm *)arg;
 
