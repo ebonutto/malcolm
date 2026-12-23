@@ -6,18 +6,18 @@
 
 #include <string.h> // memcpy()
 
-static t_ethernet build_ethernet(t_target *dest, t_target *me)
+static t_ethernet build_ethernet(t_target *spoofer, t_target *target)
 {
 	t_ethernet eth;
 
-	memcpy(eth.dest_mac, dest->mac, ETH_ALEN);
-	memcpy(eth.src_mac, me->mac, ETH_ALEN);
+	memcpy(eth.target_mac, target->mac, ETH_ALEN);
+	memcpy(eth.src_mac, spoofer->mac, ETH_ALEN);
 	eth.ether_type = htons(ETH_P_ARP);
 
 	return (eth);
 }
 
-static t_arp build_arp(t_target *dest, t_target *me)
+static t_arp build_arp(t_target *spoofer, t_target *target)
 {
 	t_arp arp;
 
@@ -27,20 +27,20 @@ static t_arp build_arp(t_target *dest, t_target *me)
 	arp.protocol_len = IP_ALEN;
 	arp.opcode = htons(ARPOP_REPLY);
 
-	memcpy(arp.sender_mac, me->mac, ETH_ALEN);
-	memcpy(arp.sender_ip, &me->ip, IP_ALEN);
-	memcpy(arp.target_mac, dest->mac, ETH_ALEN);
-	memcpy(arp.target_ip, &dest->ip, IP_ALEN);
+	memcpy(arp.sender_mac, spoofer->mac, ETH_ALEN);
+	memcpy(arp.sender_ip, &spoofer->ip, IP_ALEN);
+	memcpy(arp.target_mac, target->mac, ETH_ALEN);
+	memcpy(arp.target_ip, &target->ip, IP_ALEN);
 
 	return (arp);
 }
 
-t_packet build_packet(t_target *dest, t_target *me)
+t_packet build_packet(t_target *spoofer, t_target *target)
 {
 	t_packet packet;
 
-	packet.eth = build_ethernet(dest, me);
-	packet.arp = build_arp(dest, me);
+	packet.eth = build_ethernet(spoofer, target);
+	packet.arp = build_arp(spoofer, target);
 
 	return (packet);
 }
