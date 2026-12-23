@@ -40,12 +40,12 @@ int malcolm(t_malcolm *ctx)
 
 	if (setup_signal())
 		return (1);
+	if (setup_interface(ctx))
+		return (1);
 	if (setup_socket(ctx))
 		return (1);
 
 	status = 1;
-	if (setup_interface(ctx))
-		goto cleanup_socket;
 
 	ret = pthread_create(&sender_tid, NULL, arp_sender, ctx);
 	if (ret) {
