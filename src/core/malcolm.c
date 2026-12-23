@@ -2,10 +2,12 @@
 
 #include <errno.h> // errno
 #include <pthread.h> // pthread_create(), pthread_join()
-#include <signal.h> // SIGINT, SIGTERM, struct sigaction, sigaction(), sigemptyset()
+#include <signal.h> // SIGINT, SIGTERM, sig_atomic_t, struct sigaction, sigaction(), sigemptyset()
 #include <stddef.h> // NULL
 #include <stdio.h> // stderr, fprintf()
 #include <string.h> // strerror()
+
+volatile sig_atomic_t g_running = 1;
 
 static void signal_handler(int signum)
 {
@@ -37,6 +39,8 @@ int malcolm(t_malcolm *ctx)
 {
 	int status;
 	int ret;
+	pthread_t sender_tid;
+	pthread_t listener_tid;
 
 	if (setup_signal())
 		return (1);
@@ -47,13 +51,13 @@ int malcolm(t_malcolm *ctx)
 	if (setup_interface(ctx))
 		goto cleanup_socket;
 
-	ret = pthread_create(&ctx->sender_tid, NULL, arp_sender, ctx);
+	ret = pthread_create(&sender_tid, NULL, arp_sender, ctx);
 	if (ret) {
 		fprintf(stderr, "pthread_create(arp_sender): %s\n",
 		        strerror(ret));
 		goto cleanup_socket;
 	}
-	ret = pthread_create(&ctx->listener_tid, NULL, arp_listener, ctx);
+	ret = pthread_create(&listener_tid, NULL, arp_listener, ctx);
 	if (ret) {
 		fprintf(stderr, "pthread_create(arp_listener): %s\n",
 		        strerror(ret));
@@ -62,10 +66,10 @@ int malcolm(t_malcolm *ctx)
 	}
 
 	status = 0;
-	pthread_join(ctx->listener_tid, NULL);
+	pthread_join(listener_tid, NULL);
 
 join_sender:
-	pthread_join(ctx->sender_tid, NULL);
+	pthread_join(sender_tid, NULL);
 
 cleanup_socket:
 	cleanup_socket(ctx);
