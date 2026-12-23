@@ -6,6 +6,7 @@
 #include <netinet/in.h> // struct in_addr
 
 #include <pthread.h> // pthread_t
+#include <signal.h> // sig_atomic_t
 #include <stdint.h> // uintN_t
 
 /* Defines */
@@ -14,10 +15,12 @@
 /* Enums */
 typedef enum e_flag {
 	FLAG_HELP = 1 << 0,
-	FLAG_VERBOSE = 1 << 1
+	FLAG_VERBOSE = 1 << 1,
+	FLAG_BIDIRECTIONAL = 1 << 2,
 } t_flag;
 
 /* Structures */
+/* Packet */
 typedef struct __attribute__((packed)) s_arp {
 	uint16_t hardware_type;
 	uint16_t protocol_type;
@@ -41,14 +44,15 @@ typedef struct __attribute__((packed)) s_packet {
 	t_arp arp;
 } t_packet;
 
-typedef struct s_target {
+/* Context */
+typedef struct s_host {
 	struct in_addr ip;
 	uint8_t mac[ETH_ALEN];
-} t_target;
+} t_host;
 
 typedef struct s_args {
-	t_target src;
-	t_target dest;
+	t_host src;
+	t_host dest;
 	long flags;
 } t_args;
 
@@ -57,26 +61,24 @@ typedef struct s_malcolm {
 	int sockfd;
 	unsigned int ifindex;
 	uint8_t ifmac[ETH_ALEN];
-	pthread_t sender_tid;
-	pthread_t listener_tid;
 } t_malcolm;
 
+/* Global variables */
+extern volatile sig_atomic_t g_running;
+
 /* Prototypes */
-/* parsing */
-int parse_args(t_args *args, int argc, char **argv);
-void print_help(void);
-
-/* core */
-int malcolm(t_malcolm *ctx);
-void *arp_sender(void *arg);
-void *packet_listener(void *arg);
-
-/* network */
+/* Network */
 int setup_socket(t_malcolm *ctx);
+void cleanup_socket(t_malcolm *ctx);
 int setup_interface(t_malcolm *ctx);
 
-/* packet */
-t_packet build_packet(t_target *me, t_target *dest);
-int send_packet(t_malcolm *ctx, t_packet *packet);
+/* Packet */
+t_packet build_packet(t_host *spoofer, t_host *target);
+void send_and_log(t_malcolm *ctx, t_host *spoofer, t_host *target);
+
+/* Core */
+int malcolm(t_malcolm *ctx);
+void *arp_sender(void *arg);
+void *arp_listener(void *arg);
 
 #endif
