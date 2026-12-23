@@ -24,11 +24,7 @@ static int setup_signal(void)
 	sa.sa_flags = 0;
 
 	if (sigaction(SIGINT, &sa, NULL) == -1) {
-		fprintf(stderr, "sigaction(SIGINT): %s\n", strerror(errno));
-		return (1);
-	}
-	if (sigaction(SIGTERM, &sa, NULL) == -1) {
-		fprintf(stderr, "sigaction(SIGTERM): %s\n", strerror(errno));
+		perror("sigaction()");
 		return (1);
 	}
 
