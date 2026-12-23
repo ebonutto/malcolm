@@ -10,7 +10,7 @@ static t_ethernet build_ethernet(t_host *spoofer, t_host *target)
 {
 	t_ethernet eth;
 
-	memcpy(eth.target_mac, target->mac, ETH_ALEN);
+	memcpy(eth.dest_mac, target->mac, ETH_ALEN);
 	memcpy(eth.src_mac, spoofer->mac, ETH_ALEN);
 	eth.ether_type = htons(ETH_P_ARP);
 
