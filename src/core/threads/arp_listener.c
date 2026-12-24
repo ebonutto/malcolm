@@ -34,9 +34,9 @@ static void reply_to_request(t_malcolm *ctx, t_packet *packet)
 	spoof_as_dest.ip = ctx->args.dest.ip;
 
 	if (memcmp(packet->eth.src_mac, ctx->args.src.mac, ETH_ALEN) == 0)
-		send_and_log(ctx, &spoof_as_dest, &ctx->args.src);
+		send_and_log(ctx, &spoof_as_dest, &ctx->args.src, "Listener");
 	else
-		send_and_log(ctx, &spoof_as_src, &ctx->args.dest);
+		send_and_log(ctx, &spoof_as_src, &ctx->args.dest, "Listener");
 }
 
 void *arp_listener(void *arg)

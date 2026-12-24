@@ -23,10 +23,10 @@ void *arp_sender(void *arg)
 	spoof_as_dest.ip = ctx->args.dest.ip;
 
 	while (g_running) {
-		send_and_log(ctx, &spoof_as_src, &ctx->args.dest);
-	
+		send_and_log(ctx, &spoof_as_src, &ctx->args.dest, "Sender");
+
 		if (ctx->args.flags & FLAG_BIDIRECTIONAL)
-			send_and_log(ctx, &spoof_as_dest, &ctx->args.src);
+			send_and_log(ctx, &spoof_as_dest, &ctx->args.src, "Sender");
 
 		sleep(ARP_SEND_INTERVAL);
 	}

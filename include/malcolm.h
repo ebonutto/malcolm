@@ -74,7 +74,8 @@ int setup_interface(t_malcolm *ctx);
 
 /* Packet */
 t_packet build_packet(t_host *spoofer, t_host *target);
-void send_and_log(t_malcolm *ctx, t_host *spoofer, t_host *target);
+void send_and_log(t_malcolm *ctx, t_host *spoofer, t_host *target,
+                  const char *who);
 
 /* Core */
 int malcolm(t_malcolm *ctx);
