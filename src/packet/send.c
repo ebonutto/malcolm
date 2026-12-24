@@ -6,7 +6,6 @@
 
 #include <stdio.h> // perror(), printf()
 #include <string.h> // memcpy()
-#include <time.h>
 
 int send_packet(t_malcolm *ctx, t_packet *packet)
 {
