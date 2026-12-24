@@ -3,6 +3,7 @@
 #include <linux/if_ether.h> // ETH_ALEN
 
 #include <stddef.h> // NULL
+#include <stdio.h> // printf()
 #include <string.h> // memcpy()
 #include <unistd.h> // sleep()
 
