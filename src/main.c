@@ -67,22 +67,25 @@ static int parse_flags(long *flags, int argc, char **argv)
 			return (1);
 		}
 	}
+
 	return (0);
 }
 
-void print_help(void)
+static void print_help(void)
 {
 	fprintf(stderr, "Usage:\n");
 	fprintf(stderr,
-	        "  malcolm <src_ip> <src_mac> <dest_ip> <dest_mac> [-h] [-v]\n"
+	        "  malcolm <src_ip> <src_mac> <dest_ip> <dest_mac> "
+	        "[-h] [-v] [-b]\n"
 	);
 	fprintf(stderr, "\n");
 	fprintf(stderr, "Options:\n");
-	fprintf(stderr, "  -h, --help     show this help message\n");
-	fprintf(stderr, "  -v, --verbose  enable verbose output\n");
+	fprintf(stderr, "  -h, --help           show this help message\n");
+	fprintf(stderr, "  -v, --verbose        enable verbose output\n");
+	fprintf(stderr, "  -b, --bidirectional  enable bidirectional spoofing\n");
 }
 
-int parse_args(t_args *args, int argc, char **argv)
+static int parse_args(t_args *args, int argc, char **argv)
 {
 	if (argc < 5) {
 		print_help();
