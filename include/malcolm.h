@@ -67,6 +67,10 @@ typedef struct s_malcolm {
 extern volatile sig_atomic_t g_running;
 
 /* Prototypes */
+/* Log */
+void print_host(t_host *host);
+void print_timestamp(void);
+
 /* Network */
 int setup_socket(t_malcolm *ctx);
 void cleanup_socket(t_malcolm *ctx);
