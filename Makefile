@@ -13,7 +13,9 @@ SRCS := $(shell find $(SRC_DIR) -type f -name "*.c")
 OBJS := $(SRCS:$(SRC_DIR)/%.c=$(BUILD_DIR)/%.o)
 DEPS := $(OBJS:.o=.d)
 
-.PHONY: all clean fclean re
+IP_FORWARD_FILE := /proc/sys/net/ipv4/ip_forward
+
+.PHONY: all clean fclean re forward blackhole
 
 all: $(NAME)
 
@@ -31,5 +33,13 @@ fclean: clean
 	rm -f $(NAME)
 
 re: fclean all
+
+forward:
+	@echo 1 | sudo tee $(IP_FORWARD_FILE) > /dev/null
+	@echo "IP forwarding enabled"
+
+blackhole:
+	@echo 0 | sudo tee $(IP_FORWARD_FILE) > /dev/null
+	@echo "IP forwarding disabled (blackhole mode)"
 
 -include $(DEPS)
