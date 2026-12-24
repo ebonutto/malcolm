@@ -8,6 +8,7 @@
 #include <errno.h> // errno
 #include <stddef.h> // NULL, size_t
 #include <stdint.h> // uintN_t
+#include <stdio.h> // printf()
 #include <string.h> // memcmp(), memcpy()
 
 static bool is_relevant(t_malcolm *ctx, t_packet *packet)
@@ -62,5 +63,6 @@ void *arp_listener(void *arg)
 			reply_to_request(ctx, &packet);
 	}
 
+	printf("Bye bye, Listener!\n");
 	return (NULL);
 }

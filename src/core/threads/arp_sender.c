@@ -31,5 +31,6 @@ void *arp_sender(void *arg)
 		sleep(ARP_SEND_INTERVAL);
 	}
 
+	printf("Bye bye, Sender!\n");
 	return (NULL);
 }
