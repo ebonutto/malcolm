@@ -7,7 +7,8 @@
 #include <sys/socket.h> // AF_INET, AF_PACKET
 
 #include <string.h> // memcpy(), strcmp(), strncpy()
-#include <stdio.h> // stderr, fprintf(), perror()
+#include <stdint.h> // uintN_t
+#include <stdio.h> // stderr, fprintf(), perror(), printf()
 
 static int find_ifname(char *ifname)
 {
@@ -79,6 +80,10 @@ int setup_interface(t_malcolm *ctx)
 
 	if (find_ifmac(ctx->ifmac, ifname))
 		return (1);
+
+	printf("Interface: %s, MAC: %02x:%02x:%02x:%02x:%02x:%02x\n", ifname,
+	       ctx->ifmac[0], ctx->ifmac[1], ctx->ifmac[2], ctx->ifmac[3],
+	       ctx->ifmac[4], ctx->ifmac[5]);
 
 	return (0);
 }
