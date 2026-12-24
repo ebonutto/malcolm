@@ -4,7 +4,7 @@
 #include <pthread.h> // pthread_create(), pthread_join()
 #include <signal.h> // SIGINT, SIGTERM, sig_atomic_t, struct sigaction, sigaction(), sigemptyset()
 #include <stddef.h> // NULL
-#include <stdio.h> // stderr, fprintf()
+#include <stdio.h> // stderr, fprintf(), printf()
 #include <string.h> // strerror()
 
 volatile sig_atomic_t g_running = 1;
@@ -44,12 +44,18 @@ int malcolm(t_malcolm *ctx)
 
 	if (setup_signal())
 		return (1);
-	if (setup_interface(ctx))
-		return (1);
 	if (setup_socket(ctx))
 		return (1);
 
 	status = 1;
+	if (setup_interface(ctx))
+		goto cleanup_socket;
+
+	printf("Starting malcolm with src ");
+	print_host(&ctx->args.src);
+	printf(" and dest ");
+	print_host(&ctx->args.dest);
+	printf("\n");
 
 	ret = pthread_create(&sender_tid, NULL, arp_sender, ctx);
 	if (ret) {
