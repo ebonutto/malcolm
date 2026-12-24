@@ -1,6 +1,8 @@
 #include "malcolm.h"
 
 #include <arpa/inet.h> // inet_pton()
+#include <netinet/in.h> // struct in_addr
+#include <sys/socket.h> // AF_INET
 
 #include <stdio.h> // stderr, fprintf()
 #include <stdint.h> // uintN_t
@@ -82,12 +84,14 @@ static void print_help(void)
 	fprintf(stderr, "Options:\n");
 	fprintf(stderr, "  -h, --help           show this help message\n");
 	fprintf(stderr, "  -v, --verbose        enable verbose output\n");
-	fprintf(stderr, "  -b, --bidirectional  enable bidirectional spoofing\n");
+	fprintf(stderr,
+	        "  -b, --bidirectional  enable bidirectional spoofing\n");
 }
 
 static int parse_args(t_args *args, int argc, char **argv)
 {
 	if (argc < 5) {
+		fprintf(stderr, "malcolm: not enough arguments\n");
 		print_help();
 		return (1);
 	}
