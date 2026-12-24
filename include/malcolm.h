@@ -5,7 +5,7 @@
 #include <linux/if_ether.h> // ETH_ALEN
 #include <netinet/in.h> // struct in_addr
 
-#include <pthread.h> // pthread_t
+#include <pthread.h> // pthread_mutex_t, pthread_t
 #include <signal.h> // sig_atomic_t
 #include <stdint.h> // uintN_t
 
@@ -65,6 +65,8 @@ typedef struct s_malcolm {
 
 /* Global variables */
 extern volatile sig_atomic_t g_running;
+
+extern pthread_mutex_t g_log_mutex;
 
 /* Prototypes */
 /* Log */

@@ -1,13 +1,15 @@
 #include "malcolm.h"
 
 #include <errno.h> // errno
-#include <pthread.h> // pthread_create(), pthread_join()
+#include <pthread.h> // PTHREAD_MUTEX_INITIALIZER, pthread_mutex_t, pthread_create(), pthread_join()
 #include <signal.h> // SIGINT, SIGTERM, sig_atomic_t, struct sigaction, sigaction(), sigemptyset()
 #include <stddef.h> // NULL
 #include <stdio.h> // stderr, fprintf(), printf()
 #include <string.h> // strerror()
 
 volatile sig_atomic_t g_running = 1;
+
+pthread_mutex_t g_log_mutex = PTHREAD_MUTEX_INITIALIZER;
 
 static void signal_handler(int signum)
 {

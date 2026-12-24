@@ -2,6 +2,7 @@
 
 #include <linux/if_ether.h> // ETH_ALEN
 
+#include <pthread.h> // pthread_mutex_lock(), pthread_mutex_unlock()
 #include <stddef.h> // NULL
 #include <stdio.h> // printf()
 #include <string.h> // memcpy()
@@ -32,6 +33,8 @@ void *arp_sender(void *arg)
 		sleep(ARP_SEND_INTERVAL);
 	}
 
+	pthread_mutex_lock(&g_log_mutex);
 	printf("Bye bye, Sender!\n");
+	pthread_mutex_unlock(&g_log_mutex);
 	return (NULL);
 }

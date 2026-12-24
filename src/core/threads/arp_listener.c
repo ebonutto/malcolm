@@ -6,6 +6,7 @@
 #include <sys/types.h> // ssize_t
 
 #include <errno.h> // errno
+#include <pthread.h> // pthread_mutex_lock(), pthread_mutex_unlock()
 #include <stddef.h> // NULL, size_t
 #include <stdint.h> // uintN_t
 #include <stdio.h> // printf()
@@ -63,6 +64,8 @@ void *arp_listener(void *arg)
 			reply_to_request(ctx, &packet);
 	}
 
+	pthread_mutex_lock(&g_log_mutex);
 	printf("Bye bye, Listener!\n");
+	pthread_mutex_unlock(&g_log_mutex);
 	return (NULL);
 }

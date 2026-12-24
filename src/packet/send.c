@@ -4,6 +4,7 @@
 #include <linux/if_packet.h> // struct sockaddr_ll
 #include <sys/socket.h> // AF_PACKET, struct sockaddr, sendto()
 
+#include <pthread.h> // pthread_mutex_lock(), pthread_mutex_unlock()
 #include <stdio.h> // perror(), printf()
 #include <string.h> // memcpy()
 
@@ -37,6 +38,8 @@ void send_and_log(t_malcolm *ctx, t_host *spoofer, t_host *target,
 	if (failed && !(ctx->args.flags & FLAG_VERBOSE))
 		return ;
 
+	pthread_mutex_lock(&g_log_mutex);
+
 	if (ctx->args.flags & FLAG_VERBOSE)
 		print_timestamp();
 
@@ -49,4 +52,6 @@ void send_and_log(t_malcolm *ctx, t_host *spoofer, t_host *target,
 	printf(" -> ");
 	print_host(target);
 	printf("\n");
+
+	pthread_mutex_unlock(&g_log_mutex);
 }
