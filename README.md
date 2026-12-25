@@ -1,67 +1,64 @@
-# ft_malcolm
+# malcolm
 
-An introduction to Man in the Middle attacks.
+> *"We've traced the call... it's coming from inside the house."*
 
-## Man in What ?
+A **Man-in-the-middle ARP spoofing tool** written in C for Linux, using raw `AF_PACKET` sockets.
 
-**Man-in-the-middle** is a cyberattack where the attacker **secretly relays** and possibly alters **the communications** between two parties who believe that they are directly communicating with each other, where in actuality the attacker has inserted themselves between the two user parties.
+## Features
 
-The attack that we are going to use is called **"ARP Spoofing"**.
+- ARP packet crafting with strict MAC/IP parsing
+- Periodic and on-demand forged ARP replies to poison the target's ARP cache
+- Multithreaded architecture: dedicated sender and listener threads
+- Bidirectional poisoning mode (`src → dest` and `dest → src`)
+- Verbose mode with timestamped logs of sent and failed packets
 
-### Example
+## Build
 
-## What is ARP ?
+```bash
+make
+```
 
-ARP (Address Resolution Protocol) is a network protocol used to determine the MAC address (hardware address) corresponding to an IP address.
+## Usage
 
+```bash
+malcolm <src_ip> <src_mac> <dest_ip> <dest_mac> [-h] [-v] [-b]
+```
 
-https://www.practicalnetworking.net/series/arp/traditional-arp/
+Before running an attack, choose how redirected traffic should be handled:
 
+```bash
+make forward    # enable IP forwarding — traffic flows through transparently (MITM)
+make blackhole  # disable IP forwarding — traffic is dropped (cuts the victim's connection)
+```
 
-https://www.siloged.fr/cours/ISN/ISN_reseaux_info/protocole_ARP.pdf
-https://repository.root-me.org/R%C3%A9seau/FR%20-%20Attaque%20ARP.pdf
+### Options
+
+| Flag | Long option       | Description                   |
+|------|-------------------|-------------------------------|
+| `-h` | `--help`          | show the help message         |
+| `-v` | `--verbose`       | enable verbose output         |
+| `-b` | `--bidirectional` | enable bidirectional spoofing |
+
+## How it works
+
+1. **ARP sender** — periodically sends forged ARP replies to poison the ARP cache of the target(s).
+2. **ARP listener** — intercepts ARP requests on the network to stay in sync with cache timeouts.
+
+> `malcolm` only handles the ARP poisoning — to inspect the redirected traffic, use a packet analyzer such as `tcpdump` or `Wireshark` on the attacker's interface.
 
 ## Resources
 
-### Man in the Middle (MITM)
+### Man-in-the-middle (MITM)
+- 📖 [Man-in-the-middle attack](https://en.wikipedia.org/wiki/Man-in-the-middle_attack)
+- 📖 [ARP spoofing](https://en.wikipedia.org/wiki/ARP_spoofing)
 
-- [Man-in-the-middle attack](https://en.wikipedia.org/wiki/Man-in-the-middle_attack)
-- [ARP spoofing](https://en.wikipedia.org/wiki/ARP_spoofing)
+### Address Resolution Protocol (ARP)
+- 📖 [Address Resolution Protocol - ARP](https://www.geeksforgeeks.org/computer-networks/arp-protocol/)
+- 📖 [Address Resolution Protocol](https://en.wikipedia.org/wiki/Address_Resolution_Protocol)
+- 📖 [Traditional ARP](https://www.practicalnetworking.net/series/arp/traditional-arp/)
+- 📖 [ARP cache](https://en.wikipedia.org/wiki/ARP_cache)
 
-### ARP (Address Resolution Protocol)
-
-- [arp(8) — Linux manual page](https://man7.org/linux/man-pages/man8/arp.8.html)
-- [Address Resolution Protocol](https://fr.wikipedia.org/wiki/Address_Resolution_Protocol)
-- [Address Resolution Protocol - ARP](https://www.geeksforgeeks.org/computer-networks/arp-protocol/) -> best doc
-- [Address Resolution Protocol (ARP): Resolving Network Address Conflicts](https://www.fortinet.com/resources/cyberglossary/what-is-arp)
-- [What is the Address Resolution Protocol (ARP)?](https://www.checkpoint.com/cyber-hub/network-security/what-is-the-address-resolution-protocol-arp/)
-
-https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_arp/configuration/xe-3s/arp-xe-3s-book/arp-config-arp.pdf
-
-### RFC 826 and 7042
-
-- [RFC 826](https://datatracker.ietf.org/doc/rfc826/)
-- [RFC 7042](https://datatracker.ietf.org/doc/html/rfc7042)
-
-### Code
-
-#### Structures
-
-- [linux/if_ether.h](https://codebrowser.dev/qt5/include/linux/if_ether.h.html)
-- [arp-scan/arp-scan.h](https://github.com/royhills/arp-scan/blob/master/arp-scan.h#L185)
-- [dpdk/lib/librte_ether/rte_ether.h](https://github.com/scylladb/dpdk/blob/master/lib/librte_ether/rte_ether.h)
-- [dpdk - rte_arp.h](https://doc.dpdk.org/api-2.1/rte__arp_8h_source.html)
-- [How to structure and ARP request packet in C](https://stackoverflow.com/questions/41403445/how-to-structure-and-arp-request-packet-in-c)
-
-#### Sockets 
-
-
-
-### Makefile
-
-- [Makefile Cookbook](https://makefiletutorial.com/)
-- [Makefile : automatiser vos builds et tâches DevOps](https://blog.stephane-robert.info/docs/developper/autres-outils/build/makefile/)
-
-### Norm
-
--[Linux kernel coding style](https://www.kernel.org/doc/html/v4.10/process/coding-style.html)
+### Networking fundamentals
+- 📖 [What is the Difference Between MAC Address and IP Address?](https://www.qsfptek.com/qt-news/differences-you-should-know-between-mac-address-and-ip-address.html?srsltid=AY6E960PW0s_51JvCKhppS6vaIsugzpJmYx38eGdxdAj2T4t88l2cl_R)
+- Network interface
+- Socket
