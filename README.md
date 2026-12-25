@@ -8,8 +8,8 @@ A **Man-in-the-middle ARP spoofing tool** written in C for Linux, using raw `AF_
 
 - ARP packet crafting with strict MAC/IP parsing
 - Periodic and on-demand forged ARP replies to poison the target's ARP cache
-- Multithreaded architecture: dedicated sender and listener threads
 - Bidirectional poisoning mode (`src → dest` and `dest → src`)
+- Multithreaded architecture: dedicated sender and listener threads
 - Verbose mode with timestamped logs of sent and failed packets
 
 ## Build
@@ -59,6 +59,10 @@ make blackhole  # disable IP forwarding — traffic is dropped (cuts the victim'
 - 📖 [ARP cache](https://en.wikipedia.org/wiki/ARP_cache)
 
 ### Networking fundamentals
-- 📖 [What is the Difference Between MAC Address and IP Address?](https://www.qsfptek.com/qt-news/differences-you-should-know-between-mac-address-and-ip-address.html?srsltid=AY6E960PW0s_51JvCKhppS6vaIsugzpJmYx38eGdxdAj2T4t88l2cl_R)
-- Network interface
-- Socket
+- 📖 [What is the Difference Between MAC Address and IP Address?](https://www.qsfptek.com/qt-news/differences-you-should-know-between-mac-address-and-ip-address.html)
+- 📖 [What's a network interface?](https://jvns.ca/blog/2017/09/03/network-interfaces/)
+- 📖 [Sockets & Networking](https://web.mit.edu/6.005/www/fa16/classes/21-sockets-networking/)
+
+## Disclaimer
+
+This project was built for educational purposes. Use it only on networks you own or have explicit permission to test.
